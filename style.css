@@ -1,0 +1,1322 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #cabdab;
+  --text: #4b423f;
+  --soft: rgba(75, 66, 63, 0.14);
+  --line: rgba(75, 66, 63, 0.10);
+
+  --feltwrk-bg: #9b6b61;
+  --artivism-bg: #282523;
+  --music-bg: #633d43;
+  --commissions-bg: #77735d;
+  --ai-bg: #657177;
+  --code-bg: #171817;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+.poster {
+  width: 100%;
+}
+
+/* WHOLE MODULE DRIFT */
+.panel {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.module-drift {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 120px 120px;
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.bg { z-index: 1; }
+.mid { z-index: 2; }
+.fg { z-index: 3; }
+
+h1,
+h2,
+p,
+span {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(64px, 10vw, 170px);
+  line-height: 0.9;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+}
+
+h2 {
+  font-size: clamp(44px, 7vw, 110px);
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+
+p {
+  font-size: clamp(18px, 1.7vw, 24px);
+  line-height: 1.28;
+  font-weight: 400;
+}
+
+.eyebrow,
+.micro-note,
+.project-number,
+.project-skills,
+.project-tools,
+.project-link,
+.scroll-hint,
+.work-card-caption span,
+.work-card-caption p {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+/* HERO */
+.bg-repeat,
+.capabilities-repeat,
+.contact-repeat {
+  color: var(--soft);
+  pointer-events: none;
+}
+
+.bg-repeat span,
+.capabilities-repeat span,
+.contact-repeat span {
+  position: absolute;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.hero-main {
+  padding: 80px 8vw 0;
+}
+
+.hero-main .eyebrow {
+  margin-bottom: 18px;
+}
+
+.hero-main h1 {
+  max-width: 1100px;
+}
+
+.hero-sub {
+  padding: 0 8vw;
+}
+
+.hero-sub > p:first-child {
+  position: absolute;
+  top: 48%;
+  left: 8vw;
+  max-width: 520px;
+}
+
+.micro-note {
+  position: absolute;
+  bottom: 10%;
+  right: 8vw;
+  text-align: right;
+  max-width: 320px;
+  opacity: 0.85;
+}
+
+.bg-repeat span:nth-child(1) {
+  top: 6%;
+  left: 7%;
+  font-size: clamp(90px, 15vw, 240px);
+}
+
+.bg-repeat span:nth-child(2) {
+  top: 36%;
+  right: 4%;
+  font-size: clamp(70px, 12vw, 180px);
+}
+
+.bg-repeat span:nth-child(3) {
+  bottom: 4%;
+  left: 20%;
+  font-size: clamp(80px, 13vw, 200px);
+}
+
+.fw-visual {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 11vh 9.5vw 0 0;
+  opacity: 1 !important;
+  mix-blend-mode: normal;
+}
+
+.fw-visual img {
+  width: clamp(320px, 25vw, 440px);
+  height: auto;
+  display: block;
+  opacity: 1 !important;
+  filter: none;
+  mix-blend-mode: normal;
+  border: 1px solid rgba(75, 66, 63, 0.18);
+}
+
+/* TERMINAL MENU BELOW HERO */
+.work-menu {
+  position: relative;
+  min-height: 205px;
+  overflow: hidden;
+  background: #2d2825;
+  color: #d8cdbd;
+  border-bottom: 1px solid rgba(216, 205, 189, 0.18);
+}
+
+.menu-inner {
+  position: relative;
+  min-height: 205px;
+  padding: 44px 8vw;
+}
+
+.terminal-prompt {
+  margin-bottom: 26px;
+  font-size: clamp(16px, 1.3vw, 20px);
+}
+
+.menu-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 13px;
+}
+
+.menu-links a {
+  font-size: clamp(13px, 1.05vw, 17px);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.menu-links a:hover,
+.menu-links a:focus-visible {
+  opacity: 0.65;
+  border-bottom-color: currentColor;
+}
+
+.terminal-cursor {
+  display: inline-block;
+  margin-top: 18px;
+  animation: blink 850ms steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* CAPABILITIES */
+.capabilities {
+  min-height: 110vh;
+}
+
+.capabilities-main {
+  padding: 9vh 8vw 14vh;
+}
+
+.capabilities-main h2 {
+  margin-bottom: 5vh;
+}
+
+.skills-list p {
+  font-size: clamp(34px, 4.6vw, 76px);
+  line-height: 1;
+  margin-bottom: 13px;
+  letter-spacing: -0.05em;
+}
+
+.skills-list p:nth-child(even) {
+  margin-left: 10vw;
+}
+
+.capabilities-footer {
+  position: absolute;
+  left: 8vw;
+  right: 8vw;
+  bottom: 7%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 40px;
+}
+
+.capabilities-footer p {
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  opacity: 0.82;
+}
+
+.capabilities-footer p:last-child {
+  text-align: right;
+}
+
+.capabilities-repeat span:nth-child(1) {
+  top: 3%;
+  right: 6%;
+  font-size: clamp(100px, 18vw, 260px);
+}
+
+.capabilities-repeat span:nth-child(2) {
+  top: 47%;
+  left: 7%;
+  font-size: clamp(50px, 8vw, 120px);
+}
+
+.capabilities-repeat span:nth-child(3) {
+  bottom: 5%;
+  right: 8%;
+  font-size: clamp(60px, 10vw, 150px);
+}
+
+/* PROJECT SECTIONS */
+.project {
+  min-height: 118vh;
+  color: rgba(255, 250, 241, 0.94);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  scroll-margin-top: 16px;
+}
+
+.project::before {
+  background:
+    linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 120px 120px;
+}
+
+.project-inner {
+  padding: 9vh 8vw;
+}
+
+.project-number {
+  margin-bottom: 18px;
+  opacity: 0.7;
+}
+
+.project-link {
+  position: absolute;
+  right: 8vw;
+  top: 10vh;
+  z-index: 5;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.project-meta {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 34px;
+  position: relative;
+  z-index: 5;
+}
+
+.project-skills {
+  text-align: left;
+}
+
+.project-tools {
+  text-align: right;
+  opacity: 0.76;
+}
+
+/* CLEAR HORIZONTAL WORK AREA */
+.work-area {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 31vh;
+  z-index: 5;
+}
+
+.scroll-hint {
+  padding: 0 8vw 12px;
+  text-align: right;
+  opacity: 0.72;
+}
+
+.work-strip {
+  display: flex;
+  flex-flow: row nowrap;
+  gap: 24px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0 8vw 26px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: auto;
+  scrollbar-color: rgba(255,255,255,0.55) rgba(255,255,255,0.10);
+  cursor: grab;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+}
+
+.work-strip:active {
+  cursor: grabbing;
+}
+
+.work-strip::-webkit-scrollbar {
+  height: 10px;
+}
+
+.work-strip::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.10);
+}
+
+.work-strip::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.48);
+}
+
+.work-card {
+  flex: 0 0 clamp(380px, 43vw, 640px);
+  scroll-snap-align: start;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+
+.media-placeholder,
+.work-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: rgba(0,0,0,0.14);
+}
+
+.media-placeholder {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+}
+
+.work-media img,
+.work-media video,
+.work-media iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.work-card-caption {
+  min-height: 72px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid rgba(255,255,255,0.20);
+}
+
+.work-card-caption p {
+  text-align: right;
+}
+
+.project-summary {
+  position: absolute;
+  left: 8vw;
+  bottom: 9%;
+  width: min(560px, 44vw);
+  font-size: clamp(16px, 1.45vw, 22px);
+  z-index: 4;
+}
+
+.project-watermark {
+  position: absolute;
+  right: 5vw;
+  bottom: 3%;
+  font-size: clamp(70px, 13vw, 210px);
+  letter-spacing: -0.08em;
+  line-height: 0.8;
+  opacity: 0.11;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.project-feltwrk { background: var(--feltwrk-bg); }
+.project-artivism { background: var(--artivism-bg); }
+.project-music { background: var(--music-bg); }
+.project-commissions { background: var(--commissions-bg); }
+.project-ai { background: var(--ai-bg); }
+
+.project-code {
+  background: var(--code-bg);
+  color: #b8d7b0;
+}
+
+/* CONTACT */
+.contact-main h2 {
+  position: absolute;
+  top: 16%;
+  left: 8vw;
+}
+
+.contact-info {
+  position: absolute;
+  left: 8vw;
+  bottom: 14%;
+}
+
+.contact-info p + p {
+  margin-top: 18px;
+}
+
+.contact-info a {
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.contact-repeat span:nth-child(1) {
+  top: 8%;
+  right: 8%;
+  font-size: clamp(90px, 14vw, 220px);
+}
+
+.contact-repeat span:nth-child(2) {
+  top: 36%;
+  left: 20%;
+  font-size: clamp(90px, 14vw, 220px);
+}
+
+.contact-repeat span:nth-child(3) {
+  bottom: 6%;
+  right: 14%;
+  font-size: clamp(90px, 14vw, 220px);
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .hero-main {
+    padding: 52px 24px 0;
+  }
+
+  .hero-sub {
+    padding: 0 24px;
+  }
+
+  .hero-sub > p:first-child {
+    left: 24px;
+    top: 45%;
+  }
+
+  .micro-note {
+    left: 24px;
+    right: 24px;
+    bottom: 6%;
+    text-align: left;
+  }
+
+  .fw-visual {
+    padding: 20vh 24px 0 0;
+    opacity: 1 !important;
+  }
+
+  .fw-visual img {
+    width: min(56vw, 320px);
+    opacity: 1 !important;
+  }
+
+  .menu-inner {
+    padding: 36px 24px;
+  }
+
+  .menu-links span {
+    display: none;
+  }
+
+  .menu-links a {
+    width: 100%;
+  }
+
+  .capabilities-main {
+    padding: 8vh 24px 16vh;
+  }
+
+  .skills-list p:nth-child(even) {
+    margin-left: 0;
+  }
+
+  .capabilities-footer {
+    left: 24px;
+    right: 24px;
+    bottom: 5%;
+    gap: 20px;
+  }
+
+  .project {
+    min-height: 112vh;
+  }
+
+  .project-inner {
+    padding: 8vh 24px;
+  }
+
+  .project-link {
+    right: 24px;
+    top: 8vh;
+  }
+
+  .project-meta {
+    display: block;
+  }
+
+  .project-tools {
+    margin-top: 8px;
+    text-align: left;
+  }
+
+  .work-area {
+    top: 29vh;
+  }
+
+  .scroll-hint {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .work-strip {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .work-card {
+    flex-basis: min(84vw, 440px);
+  }
+
+  .project-summary {
+    left: 24px;
+    bottom: 7%;
+    width: calc(100% - 48px);
+  }
+
+  .project-watermark {
+    right: 10px;
+    bottom: 18%;
+    font-size: clamp(55px, 18vw, 110px);
+  }
+
+  .contact-main h2,
+  .contact-info {
+    left: 24px;
+    right: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .module-drift {
+    transform: none !important;
+  }
+
+  .terminal-cursor {
+    animation: none;
+  }
+}
+
+
+/* =========================================================
+   V5 LAYOUT REFINEMENTS
+========================================================= */
+
+/* Move the portrait into the open lower-right area of the hero. */
+.fw-visual {
+  display: block;
+  padding: 0;
+}
+
+.fw-visual img {
+  position: absolute;
+  top: 41%;
+  right: 15vw;
+  width: clamp(300px, 23vw, 410px);
+}
+
+/*
+  Use the full project height as a grid:
+  heading + metadata / centered work gallery / description.
+  This keeps the cards visually equidistant between the
+  DRAG / SCROLL prompt and the brief description.
+*/
+.project {
+  min-height: 126vh;
+}
+
+.project-inner {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  padding: 8vh 8vw 6vh;
+}
+
+.project-heading {
+  grid-row: 1;
+}
+
+.project-meta {
+  grid-row: 2;
+}
+
+.work-area {
+  position: relative;
+  inset: auto;
+  grid-row: 3;
+  min-height: 0;
+  padding: 4vh 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.scroll-hint {
+  flex: 0 0 auto;
+  padding-top: 0;
+  margin-bottom: 2vh;
+}
+
+.work-strip {
+  flex: 0 0 auto;
+  align-items: flex-start;
+}
+
+.project-summary {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  grid-row: 4;
+  margin-top: 4vh;
+  width: min(560px, 44vw);
+}
+
+/* Work cards can now be portrait or landscape inside the same strip. */
+.work-card.landscape {
+  flex-basis: clamp(380px, 43vw, 640px);
+}
+
+.work-card.portrait {
+  flex-basis: clamp(250px, 25vw, 360px);
+}
+
+.work-card.landscape .media-placeholder,
+.work-card.landscape .work-media {
+  aspect-ratio: 16 / 9;
+}
+
+.work-card.portrait .media-placeholder,
+.work-card.portrait .work-media {
+  aspect-ratio: 4 / 5;
+}
+
+/* Keep card captions consistent even when media orientations differ. */
+.work-card-caption {
+  min-height: 72px;
+}
+
+/* Mobile refinements */
+@media (max-width: 900px) {
+  .fw-visual img {
+    position: absolute;
+    top: 42%;
+    right: 24px;
+    width: min(50vw, 300px);
+  }
+
+  .project {
+    min-height: 122vh;
+  }
+
+  .project-inner {
+    padding: 8vh 24px 5vh;
+  }
+
+  .work-area {
+    padding: 3vh 0;
+  }
+
+  .project-summary {
+    width: 100%;
+    margin-top: 3vh;
+  }
+
+  .work-card.landscape {
+    flex-basis: min(84vw, 440px);
+  }
+
+  .work-card.portrait {
+    flex-basis: min(66vw, 330px);
+  }
+}
+
+
+/* =========================================================
+   V6 REFINEMENTS
+========================================================= */
+
+/* Larger portrait, moved slightly upward and farther left. */
+.fw-visual img {
+  top: 35%;
+  right: 17vw;
+  width: clamp(340px, 25vw, 455px);
+}
+
+/*
+  Compact project modules:
+  equal spacing above and below the work strip,
+  without using a tall flexible middle row.
+*/
+.project {
+  min-height: clamp(920px, 105vh, 1040px);
+}
+
+.project-inner {
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  align-content: start;
+  padding: 7vh 8vw 5vh;
+}
+
+.project-meta {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 34px;
+  margin-top: 20px;
+  margin-bottom: clamp(24px, 3vh, 34px);
+}
+
+.project-skills {
+  flex: 1 1 auto;
+}
+
+.project-tools {
+  display: block;
+  flex: 0 1 52%;
+  margin-left: auto;
+  text-align: right;
+  justify-self: end;
+  opacity: 0.92;
+}
+
+.work-area {
+  position: relative;
+  inset: auto;
+  grid-row: 3;
+  min-height: 0;
+  padding: 0;
+  display: block;
+}
+
+.scroll-hint {
+  padding-top: 0;
+  margin-bottom: 12px;
+}
+
+.project-summary {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  grid-row: 4;
+  margin-top: clamp(24px, 3vh, 34px);
+  width: min(560px, 44vw);
+}
+
+/* Move the whole footer composition down slightly. */
+.contact .module-drift {
+  inset: 4vh 0 -4vh;
+}
+
+/* Mobile refinements */
+@media (max-width: 900px) {
+  .fw-visual img {
+    top: 38%;
+    right: 34px;
+    width: min(56vw, 330px);
+  }
+
+  .project {
+    min-height: 980px;
+  }
+
+  .project-inner {
+    padding: 7vh 24px 4vh;
+  }
+
+  .project-meta {
+    display: block;
+    margin-bottom: 24px;
+  }
+
+  .project-tools {
+    max-width: none;
+    margin-top: 8px;
+    text-align: left;
+  }
+
+  .project-summary {
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  .contact .module-drift {
+    inset: 3vh 0 -3vh;
+  }
+}
+
+
+/* =========================================================
+   V7 FINAL POLISH
+========================================================= */
+
+/* Lighter, translucent selected-work menu. */
+.work-menu {
+  background: rgba(181, 154, 145, 0.42);
+  color: var(--text);
+  border-top: 1px solid rgba(75, 66, 63, 0.10);
+  border-bottom: 1px solid rgba(75, 66, 63, 0.12);
+}
+
+/* Make the tools column impossible to miss. */
+.project-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 1fr);
+  width: 100%;
+  align-items: baseline;
+}
+
+.project-skills {
+  min-width: 0;
+}
+
+.project-tools {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  text-align: right;
+  justify-self: stretch;
+  color: rgba(255, 250, 241, 0.94);
+  opacity: 1;
+}
+
+.meta-label {
+  font-weight: 500;
+  opacity: 1;
+}
+
+/* Keep the green terminal section readable. */
+.project-code .project-tools {
+  color: #b8d7b0;
+}
+
+@media (max-width: 900px) {
+  .project-meta {
+    display: block;
+  }
+
+  .project-tools {
+    margin-top: 8px;
+    text-align: left;
+  }
+}
+
+
+/* =========================================================
+   V8 MENU COLOR + GRID
+========================================================= */
+
+/*
+  Mid-tone translucent menu:
+  darker than the light version, softer than the original dark block.
+*/
+.work-menu {
+  background: rgba(114, 76, 79, 0.74);
+  color: #efe6da;
+  border-top: 1px solid rgba(239, 230, 218, 0.14);
+  border-bottom: 1px solid rgba(239, 230, 218, 0.18);
+}
+
+/* Give the menu the same visible grid language as the other modules. */
+.work-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(239, 230, 218, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(239, 230, 218, 0.10) 1px, transparent 1px);
+  background-size: 120px 120px;
+  pointer-events: none;
+}
+
+/* Keep the terminal text above the grid. */
+.menu-inner {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =========================================================
+   V9 — CLEAR SKILLS + TOOLS ROW
+========================================================= */
+
+.project-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
+  gap: 48px;
+  width: 100%;
+  align-items: start;
+}
+
+.meta-block {
+  min-width: 0;
+}
+
+.meta-tools {
+  text-align: right;
+}
+
+.project-meta .meta-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  opacity: 0.68;
+}
+
+.project-skills,
+.project-tools {
+  display: block;
+  width: 100%;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: inherit;
+  opacity: 0.96;
+}
+
+.project-tools {
+  text-align: right;
+}
+
+.project-code .project-tools,
+.project-code .project-skills,
+.project-code .meta-label {
+  color: #b8d7b0;
+}
+
+@media (max-width: 900px) {
+  .project-meta {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .meta-tools,
+  .project-tools {
+    text-align: left;
+  }
+}
+
+
+/* =========================================================
+   V11 — FELTWRK MEDIA + HOVER CAPTIONS
+========================================================= */
+
+.work-media {
+  position: relative;
+  overflow: hidden;
+}
+
+.work-media img,
+.work-media video,
+.work-media iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  object-fit: cover;
+}
+
+/* Keep the full Blender interface visible without resizing the card. */
+.work-media.contain-media img {
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+/* One-line description overlay. */
+.work-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  background: rgba(155, 107, 97, 0.78);
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.work-overlay p {
+  max-width: 30ch;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+.work-card:hover .work-overlay,
+.work-card:focus-within .work-overlay {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .work-card:active .work-overlay {
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   V12 — FIXED MEDIA HEIGHT / SOURCE-BASED WIDTHS
+========================================================= */
+
+:root {
+  --work-media-height: 360px;
+}
+
+/*
+  Every portfolio example uses the same media height.
+  Its width is calculated from the source image/video ratio.
+*/
+.work-card,
+.work-card.landscape,
+.work-card.portrait {
+  flex: 0 0 auto;
+  width: calc(var(--work-media-height) * var(--card-ratio, 1.7778));
+}
+
+.work-card .work-media,
+.work-card .media-placeholder {
+  width: 100%;
+  height: var(--work-media-height);
+  aspect-ratio: auto;
+}
+
+.work-card .work-media img,
+.work-card .work-media video,
+.work-card .work-media iframe {
+  width: 100%;
+  height: 100%;
+}
+
+/* The Blender screenshot remains fully visible. */
+.work-card .work-media.contain-media img {
+  object-fit: contain;
+}
+
+/* Other media fills its own source-shaped card. */
+.work-card .work-media:not(.contain-media) img,
+.work-card .work-media video {
+  object-fit: cover;
+}
+
+.work-card-caption {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --work-media-height: 300px;
+  }
+
+  .work-card,
+  .work-card.landscape,
+  .work-card.portrait {
+    flex-basis: auto;
+    width: calc(var(--work-media-height) * var(--card-ratio, 1.7778));
+  }
+}
+
+
+/* =========================================================
+   V13 — RELIABLE SOURCE-RATIO WIDTHS + HORIZONTAL OVERFLOW
+========================================================= */
+
+/*
+  CSS cannot reliably multiply a length by a ratio in every browser.
+  JavaScript now calculates --card-width from each source's true dimensions.
+*/
+.work-card,
+.work-card.landscape,
+.work-card.portrait {
+  flex: 0 0 auto;
+  width: var(--card-width, 640px);
+  max-width: none;
+}
+
+.work-strip {
+  display: flex;
+  flex-flow: row nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 900px) {
+  .work-card,
+  .work-card.landscape,
+  .work-card.portrait {
+    width: var(--card-width, 480px);
+  }
+}
+
+
+/* =========================================================
+   V14 — INTERNAL HORIZONTAL SCROLL + ARTIVISM MEDIA
+========================================================= */
+
+/* Prevent gallery content from widening the entire project module. */
+.project-inner {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.project-heading,
+.project-meta,
+.work-area {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.work-area {
+  width: 100%;
+  overflow: hidden;
+}
+
+.work-strip {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  scrollbar-gutter: stable;
+  overscroll-behavior-inline: contain;
+  touch-action: pan-x;
+  cursor: grab;
+}
+
+.work-strip.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.work-card {
+  flex-shrink: 0;
+}
+
+.work-media img,
+.work-media video {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/*
+  Keep TOOLS visible in the center-right instead of pushing it
+  to the far edge of the viewport.
+*/
+.project-meta {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+  width: 100%;
+  max-width: 1080px;
+  gap: clamp(40px, 6vw, 90px);
+}
+
+.meta-tools,
+.project-tools {
+  text-align: right;
+}
+
+/* Module-matched overlay tint for ARTIVISM examples. */
+.project-artivism .work-overlay {
+  background: rgba(40, 37, 35, 0.80);
+}
+
+/* YouTube embeds retain the same fixed media height as all cards. */
+.youtube-media iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .project-meta {
+    max-width: 100%;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .meta-tools,
+  .project-tools {
+    text-align: left;
+  }
+}
+
+
+/* =========================================================
+   V15 — CODE EXPERIMENT MEDIA
+========================================================= */
+
+.project-code .work-overlay {
+  background: rgba(23, 24, 23, 0.82);
+}
