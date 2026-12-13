@@ -56,9 +56,9 @@ strips.forEach((strip) => {
   strip.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
 
-    /* Let buttons and links keep their normal click behavior. */
+    /* Let interactive elements keep their normal pointer behavior. */
     const interactiveTarget = event.target.closest(
-      "a, button, input, textarea, select"
+      "a, button, input, textarea, select, video[controls]"
     );
     if (interactiveTarget) return;
 
